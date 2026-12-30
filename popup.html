@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilibili 倍速控制</title>
+    <style>
+        body {
+            width: 300px;
+            padding: 15px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        h1 {
+            font-size: 16px;
+            margin: 0 0 10px 0;
+            color: #333;
+            text-align: center;
+        }
+        .speed-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .speed-btn {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .speed-btn:hover {
+            background-color: #e3f2fd;
+            border-color: #2196F3;
+        }
+        .speed-btn.active {
+            background-color: #2196F3;
+            color: white;
+            border-color: #2196F3;
+        }
+        .custom-speed {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .custom-speed input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .custom-speed button {
+            padding: 8px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .custom-speed button:hover {
+            background-color: #45a049;
+        }
+        .current-speed {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin: 5px 0;
+        }
+        .note {
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>视频播放倍速控制</h1>
+        <div class="current-speed">当前倍速: <span id="currentSpeed">1.0</span>x</div>
+        <div class="speed-buttons">
+            <button class="speed-btn" data-speed="0.5">0.5x</button>
+            <button class="speed-btn" data-speed="0.75">0.75x</button>
+            <button class="speed-btn active" data-speed="1">1x</button>
+            <button class="speed-btn" data-speed="1.25">1.25x</button>
+            <button class="speed-btn" data-speed="1.5">1.5x</button>
+            <button class="speed-btn" data-speed="2">2x</button>
+        </div>
+        <div class="custom-speed">
+            <input type="number" id="customSpeedInput" min="0.1" max="10" step="0.1" value="1.0" placeholder="自定义倍速">
+            <button id="setCustomSpeed">设置</button>
+        </div>
+        <div class="note">输入范围: 0.1 - 10.0</div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

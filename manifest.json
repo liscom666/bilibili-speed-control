@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Bilibili 视频倍速播放控制",
+  "version": "1.0",
+  "description": "允许用户自定义Bilibili视频播放倍数",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.bilibili.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
